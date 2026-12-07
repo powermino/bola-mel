@@ -34,7 +34,9 @@ textarea{min-height:96px;resize:vertical}
 <style>
 .top{position:sticky;top:0;z-index:10;background:rgba(7,7,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.top b{font:800 24px "Saira Condensed","Arial Narrow",sans-serif}
+.top b{font:800 24px "Saira Condensed","Arial Narrow",sans-serif;white-space:nowrap}
+.top a,.top button{white-space:nowrap}
+@media(max-width:420px){.top b{font-size:20px}.top .wrap{gap:8px}}
 .top b span{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top .sp{flex:1}
 .top a,.top button{font-size:14px;min-height:40px;padding:0 12px}
@@ -157,7 +159,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR');
 const msg=(el,type,t)=>{$(el).innerHTML=t?`<div class="msg ${type}">${esc(t)}</div>`:''};
-const imgUrl=p=>/^https?:/.test(p)?p:'./'+p;
+const imgUrl=p=>/^(https?:|data:|blob:)/.test(p)?p:'./'+p;
 let items=[],tab='todos',signup=false,editing=null,photos=[];
 
 // ---------- Login ----------
