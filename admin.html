@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel · Bola Mel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--panel:#121110;--panel2:#191815;--line:#2a2620;--ink:#f3efe6;--mute:#a9a297;--g1:#ffe27a;--g2:#f2b71c;--red:#e3121f;--ok:#2fbf71;--gold:linear-gradient(135deg,#ffe98f 0%,#ffcf2e 38%,#e2a00c 62%,#ffe066 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;letter-spacing:.01em}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:600;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-gold{background:var(--gold);color:#140f05;border:0}
+.btn-red{background:transparent;border-color:#5a1a1d;color:#ff8a8f}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--g1);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#0d0c0b;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.hide{display:none!important}
+.msg{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:15px}
+.msg.err{background:#2a0f10;color:#ffb3b6}.msg.ok{background:#0f2418;color:#9fe6bd}.msg.info{background:#1d1a10;color:var(--g1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(7,7,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.top b{font:800 24px "Saira Condensed","Arial Narrow",sans-serif}
+.top b span{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sp{flex:1}
+.top a,.top button{font-size:14px;min-height:40px;padding:0 12px}
+</style>
+<div class="top"><div class="wrap">
+  <b><span>Bola Mel</span> · Painel</b><div class="sp"></div>
+  <a class="btn" href="./" target="_blank" rel="noopener">Ver site</a>
+  <button class="btn hide" id="sair">Sair</button>
+</div></div>
+
+<style>
+.login{max-width:420px;margin:48px auto;padding:0 16px}
+.login h1{font-size:40px}
+.login p{color:var(--mute);margin:8px 0 0}
+.login .btn{width:100%;margin-top:20px}
+.login .link{background:none;border:0;color:var(--g1);text-decoration:underline;margin-top:16px;cursor:pointer;min-height:44px;width:100%}
+</style>
+<section class="login hide" id="vLogin">
+  <h1 id="lTitle">Entrar no painel</h1>
+  <p id="lSub">Use o e-mail e a senha de acesso da loja.</p>
+  <form id="fLogin" novalidate>
+    <label for="lEmail">E-mail</label><input type="email" id="lEmail" autocomplete="email" required>
+    <label for="lPass">Senha <small id="lHint"></small></label><input type="password" id="lPass" autocomplete="current-password" required minlength="6">
+    <button class="btn btn-gold" id="lBtn">Entrar</button>
+  </form>
+  <button class="link" id="lToggle">Primeiro acesso? Criar minha senha</button>
+  <div id="lMsg"></div>
+</section>
+
+<style>
+.dash{padding:24px 0 120px}
+.dash-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+.dash-head h1{font-size:36px;flex:1}
+.stats{display:flex;gap:18px;color:var(--mute);font-size:14px;margin-bottom:18px}
+.stats b{color:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;color:var(--mute)}
+.tabs button.on{background:var(--gold);color:#140f05;border-color:transparent;font-weight:600}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:10px}
+.item img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:#222}
+.item h3{font-size:22px}
+.item .meta{color:var(--mute);font-size:14px;margin-top:2px}
+.item .pr{font:800 22px "Saira Condensed","Arial Narrow",sans-serif;color:var(--g1);margin-top:4px}
+.item.sold img{filter:grayscale(1) brightness(.6)}
+.tag{display:inline-block;font:700 11px Inter;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--red);color:#fff;vertical-align:4px;margin-left:6px}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{min-height:42px;font-size:14px;padding:0 14px}
+.sw{display:flex;align-items:center;gap:10px;margin-right:auto;cursor:pointer;font-weight:600;font-size:14px;min-height:42px}
+.sw input{appearance:none;width:46px;height:26px;border-radius:20px;background:#333;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--red)}.sw input:checked::after{transform:translateX(20px)}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;min-height:56px;padding:0 22px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.8);font-size:16px}
+@media(min-width:700px){.item{grid-template-columns:110px minmax(0,1fr) auto}.item img{width:110px;height:110px}.acts{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:center}.sw{margin:0}}
+</style>
+<section class="dash wrap hide" id="vDash">
+  <div class="dash-head"><h1>Seus anúncios</h1></div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+  <div id="dMsg"></div>
+  <button class="btn btn-gold fab" id="novo">+ Novo veículo</button>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;justify-content:center;align-items:flex-end;overflow-y:auto}
+.sheet .box{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:640px;padding:22px 18px max(24px,env(safe-area-inset-bottom));max-height:94vh;overflow-y:auto}
+@media(min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:22px}}
+.sheet h2{font-size:30px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#0d0c0b;border:1px dashed var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .x{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;cursor:pointer;font-size:16px}
+.ph .l{position:absolute;bottom:4px;left:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;cursor:pointer}
+.ph .cap{position:absolute;left:4px;top:4px;font:700 10px Inter;background:var(--gold);color:#140f05;padding:2px 6px;border-radius:5px}
+.ph.add{display:grid;place-items:center;cursor:pointer;color:var(--g1);font-size:30px;border-style:dashed}
+.ph.add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.foot{display:flex;gap:10px;margin-top:22px}.foot .btn{flex:1}
+.confirm .box{max-width:420px}
+.confirm p{color:var(--mute)}
+</style>
+<div class="sheet hide" id="vForm" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <div class="box">
+    <h2 id="fTitle">Novo veículo</h2>
+    <form id="fItem" novalidate>
+      <label for="fCat">Categoria</label>
+      <select id="fCat"><option value="caminhoes">Caminhões e carretas</option><option value="carros">Carros</option><option value="jetskis">Jet skis</option><option value="outros">Outros</option></select>
+      <label for="fNome">Nome do veículo</label><input type="text" id="fNome" placeholder="Ex.: Volvo FH 12" required maxlength="60">
+      <label for="fSub">Ano e destaque <small>(aparece em dourado)</small></label><input type="text" id="fSub" placeholder="Ex.: 2018 · com kit hidráulico" maxlength="60">
+      <label for="fDesc">Descrição</label><textarea id="fDesc" placeholder="Ex.: Revisado, pneus novos, documentação ok." maxlength="300"></textarea>
+      <div class="row2">
+        <div><label for="fPreco">Preço (R$)</label><input type="number" id="fPreco" inputmode="numeric" min="0" step="100" placeholder="150000" required></div>
+        <div><label for="fObs">Observação <small>(opcional)</small></label><input type="text" id="fObs" placeholder="Aceita proposta" maxlength="40"></div>
+      </div>
+      <label>Fotos <small>(até 4 · a primeira é a capa)</small></label>
+      <div class="photos" id="fPhotos"></div>
+      <div id="fMsg"></div>
+      <div class="foot"><button type="button" class="btn" id="fCancel">Cancelar</button><button class="btn btn-gold" id="fSave">Salvar</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="sheet confirm hide" id="vConfirm" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="box">
+    <h2 id="cTitle">Excluir anúncio?</h2>
+    <p id="cText"></p>
+    <div class="foot"><button class="btn" id="cNo">Cancelar</button><button class="btn btn-red" id="cYes">Excluir</button></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const C=window.BM_CONFIG;
+const sb=supabase.createClient(C.url,C.key);
+const CATS={caminhoes:'Caminhões',carros:'Carros',jetskis:'Jet skis',outros:'Outros'};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR');
+const msg=(el,type,t)=>{$(el).innerHTML=t?`<div class="msg ${type}">${esc(t)}</div>`:''};
+const imgUrl=p=>/^https?:/.test(p)?p:'./'+p;
+let items=[],tab='todos',signup=false,editing=null,photos=[];
+
+// ---------- Login ----------
+function setMode(s){signup=s;$('lTitle').textContent=s?'Criar minha senha':'Entrar no painel';$('lSub').textContent=s?'Use o e-mail cadastrado como responsável da loja e escolha uma senha.':'Use o e-mail e a senha de acesso da loja.';$('lBtn').textContent=s?'Criar acesso':'Entrar';$('lToggle').textContent=s?'Já tenho senha · Entrar':'Primeiro acesso? Criar minha senha';$('lHint').textContent=s?'(mínimo 6 caracteres)':'';$('lPass').autocomplete=s?'new-password':'current-password';msg('lMsg')}
+$('lToggle').onclick=()=>setMode(!signup);
+$('fLogin').onsubmit=async e=>{
+  e.preventDefault();const email=$('lEmail').value.trim(),password=$('lPass').value;
+  if(!email||password.length<6){msg('lMsg','err','Preencha o e-mail e uma senha com pelo menos 6 caracteres.');return}
+  $('lBtn').disabled=true;msg('lMsg','info',signup?'Criando acesso…':'Entrando…');
+  const r=signup?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href}}):await sb.auth.signInWithPassword({email,password});
+  $('lBtn').disabled=false;
+  if(r.error){const m=r.error.message||'';msg('lMsg','err',/Invalid login/i.test(m)?'E-mail ou senha incorretos.':/confirm/i.test(m)?'Confirme seu e-mail pelo link que enviamos antes de entrar.':/registered/i.test(m)?'Esse e-mail já tem acesso. Use "Já tenho senha · Entrar".':'Não deu certo: '+m);return}
+  if(signup&&!r.data.session){msg('lMsg','ok','Pronto! Enviamos um link para o seu e-mail. Clique nele para confirmar e depois entre aqui com a senha que você criou.');setMode(false);return}
+  start();
+};
+$('sair').onclick=async()=>{await sb.auth.signOut();show('login')};
+function show(v){$('vLogin').classList.toggle('hide',v!=='login');$('vDash').classList.toggle('hide',v!=='dash');$('sair').classList.toggle('hide',v!=='dash')}
+
+async function start(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show('login');return}
+  const {data:adm}=await sb.from('admins').select('email').limit(1);
+  if(!adm||!adm.length){show('login');msg('lMsg','err','Este e-mail não tem permissão para editar os anúncios. Fale com quem fez o site para liberar o acesso.');await sb.auth.signOut();return}
+  show('dash');load();
+}
+
+// ---------- Lista ----------
+async function load(){
+  const {data,error}=await sb.from('veiculos').select('*').order('vendido').order('ordem').order('criado_em',{ascending:false});
+  if(error){msg('dMsg','err','Não consegui carregar os anúncios. Verifique a internet e recarregue a página.');return}
+  items=data;render();
+}
+function render(){
+  const ativos=items.filter(i=>!i.vendido).length;
+  $('stats').innerHTML=`<span><b>${ativos}</b> à venda</span><span><b>${items.length-ativos}</b> vendidos</span>`;
+  const tabs=[['todos','Todos'],...Object.entries(CATS),['vendidos','Vendidos']];
+  $('tabs').innerHTML=tabs.map(([k,v])=>`<button data-t="${k}" class="${k===tab?'on':''}">${v}</button>`).join('');
+  const list=items.filter(i=>tab==='todos'||(tab==='vendidos'?i.vendido:i.categoria===tab));
+  $('list').innerHTML=list.length?list.map(i=>`<div class="item ${i.vendido?'sold':''}">
+    <img src="${esc(imgUrl(i.fotos[0]||''))}" alt="" loading="lazy">
+    <div><h3>${esc(i.nome)}${i.vendido?'<span class="tag">VENDIDO</span>':''}</h3><div class="meta">${esc(CATS[i.categoria])} · ${esc(i.subtitulo)}</div><div class="pr">${brl(i.preco)}</div></div>
+    <div class="acts">
+      <label class="sw"><input type="checkbox" data-sold="${i.id}" ${i.vendido?'checked':''}> Vendido</label>
+      <button class="btn" data-edit="${i.id}">Editar</button>
+      <button class="btn btn-red" data-del="${i.id}">Excluir</button>
+    </div></div>`).join(''):'<p class="empty">Nenhum anúncio aqui ainda.</p>';
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;render()}};
+$('list').addEventListener('change',async e=>{
+  const id=e.target.dataset.sold;if(!id)return;const v=e.target.checked;
+  const {error}=await sb.from('veiculos').update({vendido:v}).eq('id',id);
+  if(error){e.target.checked=!v;msg('dMsg','err','Não consegui salvar. Tente de novo.');return}
+  items.find(i=>i.id===id).vendido=v;msg('dMsg');render();
+});
+$('list').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+  if(ed)openForm(items.find(i=>i.id===ed.dataset.edit));
+  if(dl)askDelete(items.find(i=>i.id===dl.dataset.del));
+});
+
+// ---------- Excluir ----------
+let toDelete=null;
+function askDelete(i){toDelete=i;$('cText').textContent=`"${i.nome}" sai do site e as fotos são apagadas. Não dá para desfazer. Se ele foi vendido, você pode só marcar como Vendido.`;$('vConfirm').classList.remove('hide')}
+$('cNo').onclick=()=>$('vConfirm').classList.add('hide');
+$('cYes').onclick=async()=>{
+  const i=toDelete;$('cYes').disabled=true;
+  const {error}=await sb.from('veiculos').delete().eq('id',i.id);
+  $('cYes').disabled=false;$('vConfirm').classList.add('hide');
+  if(error){msg('dMsg','err','Não consegui excluir. Tente de novo.');return}
+  const paths=i.fotos.map(storagePath).filter(Boolean);if(paths.length)await sb.storage.from('fotos').remove(paths);
+  items=items.filter(x=>x.id!==i.id);render();msg('dMsg','ok','Anúncio excluído.');
+};
+const storagePath=u=>{const m=/\/storage\/v1\/object\/public\/fotos\/(.+)$/.exec(u||'');return m?decodeURIComponent(m[1]):null};
+
+// ---------- Formulário ----------
+function openForm(i){
+  editing=i||null;$('fTitle').textContent=i?'Editar veículo':'Novo veículo';
+  $('fCat').value=i?.categoria||(CATS[tab]?tab:'caminhoes');$('fNome').value=i?.nome||'';$('fSub').value=i?.subtitulo||'';$('fDesc').value=i?.descricao||'';$('fPreco').value=i?Number(i.preco):'';$('fObs').value=i?.obs||'';
+  photos=(i?.fotos||[]).map(u=>({url:u}));drawPhotos();msg('fMsg');$('vForm').classList.remove('hide');$('fNome').focus();
+}
+$('novo').onclick=()=>openForm();
+$('fCancel').onclick=()=>$('vForm').classList.add('hide');
+function drawPhotos(){
+  $('fPhotos').innerHTML=photos.map((p,k)=>`<div class="ph"><img src="${esc(p.preview||imgUrl(p.url))}" alt="Foto ${k+1}">${k===0?'<span class="cap">CAPA</span>':`<button type="button" class="l" data-cap="${k}" aria-label="Usar como capa">★</button>`}<button type="button" class="x" data-rm="${k}" aria-label="Remover foto">✕</button></div>`).join('')+(photos.length<4?`<label class="ph add" aria-label="Adicionar fotos">+<input type="file" accept="image/*" multiple id="fFile"></label>`:'');
+  const f=$('fFile');if(f)f.onchange=()=>{for(const file of [...f.files].slice(0,4-photos.length))photos.push({file,preview:URL.createObjectURL(file)});drawPhotos()};
+}
+$('fPhotos').onclick=e=>{const r=e.target.closest('[data-rm]'),c=e.target.closest('[data-cap]');if(r){photos.splice(+r.dataset.rm,1);drawPhotos()}if(c){const k=+c.dataset.cap;photos.unshift(...photos.splice(k,1));drawPhotos()}};
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const M=1400,s=Math.min(1,M/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+$('fItem').onsubmit=async e=>{
+  e.preventDefault();
+  const nome=$('fNome').value.trim(),preco=Number($('fPreco').value);
+  if(!nome){msg('fMsg','err','Coloque o nome do veículo.');return}
+  if(!(preco>=0)||$('fPreco').value===''){msg('fMsg','err','Coloque o preço só com números, sem pontos. Ex.: 150000');return}
+  if(!photos.length){msg('fMsg','err','Adicione pelo menos uma foto.');return}
+  $('fSave').disabled=true;
+  try{
+    const urls=[];let n=0;const folder=editing?.id||crypto.randomUUID();
+    for(const p of photos){
+      if(p.url){urls.push(p.url);continue}
+      n++;msg('fMsg','info',`Enviando foto ${n}…`);
+      const blob=await shrink(p.file);const path=`${folder}/${Date.now()}-${n}.jpg`;
+      const up=await sb.storage.from('fotos').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+      urls.push(sb.storage.from('fotos').getPublicUrl(path).data.publicUrl);
+    }
+    msg('fMsg','info','Salvando…');
+    const row={categoria:$('fCat').value,nome,subtitulo:$('fSub').value.trim(),descricao:$('fDesc').value.trim(),preco,obs:$('fObs').value.trim(),fotos:urls};
+    const r=editing?await sb.from('veiculos').update(row).eq('id',editing.id):await sb.from('veiculos').insert({...row,id:folder,ordem:0});
+    if(r.error)throw r.error;
+    if(editing){const gone=editing.fotos.filter(u=>!urls.includes(u)).map(storagePath).filter(Boolean);if(gone.length)await sb.storage.from('fotos').remove(gone)}
+    $('vForm').classList.add('hide');await load();msg('dMsg','ok',editing?'Anúncio atualizado. Já está no site.':'Veículo publicado. Já está no site.');
+  }catch(err){msg('fMsg','err','Não consegui salvar: '+(err?.message||'tente de novo.'))}
+  finally{$('fSave').disabled=false}
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('vForm').classList.add('hide');$('vConfirm').classList.add('hide')}});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&$('vDash').classList.contains('hide'))start()});
+start();
+}
+</script>
+</body>
+</html>

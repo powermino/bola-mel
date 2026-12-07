@@ -127,7 +127,7 @@ header .btn{min-height:42px;padding:0 16px;font-size:15px;flex:none}
       <ul class="facts"><li>Estoque próprio</li><li>Aceitamos troca</li><li>Pagamento facilitado</li></ul>
     </div>
     <div class="mosaic" aria-hidden="true">
-      <figure><img src="img/volvo-fh-1.jpg" alt=""><figcaption>Volvo FH<b class="gold-t">R$ 155.000</b></figcaption></figure>
+      <figure><img src="img/volvo-fh-1.jpg" alt=""><figcaption>Volvo FH</figcaption></figure>
       <figure><img src="img/porsche-cayman-2.jpg" alt=""><figcaption>Porsche Cayman</figcaption></figure>
       <figure><img src="img/seadoo-230-2.jpg" alt=""><figcaption>Sea-Doo GTR 230</figcaption></figure>
     </div>
@@ -164,6 +164,10 @@ header .btn{min-height:42px;padding:0 16px;font-size:15px;flex:none}
 .card .desc{margin:0;color:var(--mute);font-size:15px;flex:1}
 .card .price{margin:16px 0 14px;font:800 clamp(34px,4vw,40px)/1 "Saira Condensed","Arial Narrow",sans-serif;white-space:nowrap}
 .card .price small{display:block;font:500 13px Inter;color:var(--mute);margin-top:6px;-webkit-text-fill-color:var(--mute)}
+.card.sold .gal img{filter:grayscale(.85) brightness(.55)}
+.ribbon{position:absolute;top:50%;left:50%;translate:-50% -50%;rotate:-10deg;font:800 34px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;color:#fff;background:var(--red);padding:10px 26px;border-radius:6px;box-shadow:0 10px 30px -6px rgba(0,0,0,.8);pointer-events:none}
+.card.sold .price{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
+.card.sold .price small{text-decoration:none}
 .card .btn{width:100%}
 </style>
 <main id="vitrine"></main>
@@ -226,9 +230,10 @@ footer .faith{font:700 20px "Saira Condensed","Arial Narrow",sans-serif;letter-s
 
 <a class="fab js-wa" data-msg="Olá! Vim pelo site e quero mais informações." href="#" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg></a>
 
+<script src="config.js"></script>
 <script>
 {
-const PHONE='5541995178192';
+const PHONE=(window.BM_CONFIG&&window.BM_CONFIG.whatsapp)||'5541995178192';
 const wa=m=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m);
 const CATS=[
  {id:'caminhoes',title:'Caminhões',sub:'Cavalos mecânicos, caminhões e carretas',items:[
@@ -255,30 +260,37 @@ const CATS=[
   {s:'mini-escavadeira',n:'Mini escavadeira',y:'2025',d:'Compacta, com lâmina frontal e cabine aberta com teto.',p:50000},
   {s:'moto-eletrica',n:'Moto elétrica Foston X24 Max',y:'Elétrica',d:'Scooter elétrica com baú traseiro e encosto para garupa.',p:9900}]}
 ];
-const brl=v=>'R$ '+v.toLocaleString('pt-BR');
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const card=(it,ci,ii)=>`<article class="card">
- <h3>${esc(it.n)}</h3>
- <div class="gal" data-g>
-  <div class="ph">${[1,2,3,4].map(k=>`<img src="img/${it.s}-${k}.jpg" alt="${esc(it.n)}, foto ${k} de 4" width="720" height="720" loading="${ci===0&&ii<2?'eager':'lazy'}" decoding="async">`).join('')}</div>
-  <span class="cnt">1/4</span>
+const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgUrl=p=>/^https?:/.test(p)?p:p;
+const fromStatic=()=>CATS.map(c=>({...c,items:c.items.map((it,i)=>({nome:it.n,subtitulo:it.y,descricao:it.d,preco:it.p,obs:it.o||'',fotos:[1,2,3,4].map(k=>`img/${it.s}-${k}.jpg`),vendido:false}))}));
+const card=(it,ci,ii)=>{const n=it.fotos.length||1;return `<article class="card${it.vendido?' sold':''}">
+ <h3>${esc(it.nome)}</h3>
+ <div class="gal" data-g data-n="${n}">
+  <div class="ph">${it.fotos.map((u,k)=>`<img src="${esc(imgUrl(u))}" alt="${esc(it.nome)}, foto ${k+1} de ${n}" width="720" height="720" loading="${ci===0&&ii<2?'eager':'lazy'}" decoding="async">`).join('')}</div>
+  ${it.vendido?'<span class="ribbon">VENDIDO</span>':''}
+  ${n>1?`<span class="cnt">1/${n}</span>
   <button class="gb p" aria-label="Foto anterior"><svg width="20" height="20"><use href="#arr"/></svg></button>
   <button class="gb n" aria-label="Próxima foto"><svg width="20" height="20"><use href="#arr"/></svg></button>
-  <div class="dots">${'<i></i>'.repeat(4)}</div>
+  <div class="dots">${'<i></i>'.repeat(n)}</div>`:''}
  </div>
- <p class="sub">${esc(it.y)}</p>
- <p class="desc">${esc(it.d)}</p>
- <div class="price gold-t">${brl(it.p)}<small>${it.o?esc(it.o)+' · ':''}Chama no Pix</small></div>
- <a class="btn btn-gold" href="${wa('Olá! Tenho interesse no '+it.n+' ('+it.y+') anunciado por '+brl(it.p)+' no site.')}" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#wa"/></svg>Tenho interesse</a>
-</article>`;
-document.getElementById('vitrine').innerHTML=CATS.map((c,ci)=>`<section class="cat" id="${c.id}"><div class="wrap">
- <div class="cat-head"><div><h2>${c.title}</h2><p>${c.sub} · ${c.items.length} ${c.items.length>1?'anúncios':'anúncio'}</p></div>
+ <p class="sub">${esc(it.subtitulo)}</p>
+ <p class="desc">${esc(it.descricao)}</p>
+ <div class="price gold-t">${brl(it.preco)}<small>${it.vendido?'Vendido':(it.obs?esc(it.obs)+' · ':'')+'Chama no Pix'}</small></div>
+ ${it.vendido
+  ?`<a class="btn btn-line" href="${wa('Olá! Vi que o '+it.nome+' já foi vendido. Vocês têm algo parecido?')}" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#wa"/></svg>Quero um parecido</a>`
+  :`<a class="btn btn-gold" href="${wa('Olá! Tenho interesse no '+it.nome+(it.subtitulo?' ('+it.subtitulo+')':'')+' anunciado por '+brl(it.preco)+' no site.')}" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#wa"/></svg>Tenho interesse</a>`}
+</article>`};
+function render(cats){
+ document.getElementById('vitrine').innerHTML=cats.filter(c=>c.items.length).map((c,ci)=>{const av=c.items.filter(i=>!i.vendido).length;return `<section class="cat" id="${c.id}"><div class="wrap">
+ <div class="cat-head"><div><h2>${c.title}</h2><p>${c.sub} · ${av} ${av===1?'anúncio':'anúncios'}</p></div>
  <div class="nav"><button class="rbtn prev" aria-label="Anteriores em ${c.title}"><svg width="22" height="22"><use href="#arr"/></svg></button><button class="rbtn next" aria-label="Próximos em ${c.title}"><svg width="22" height="22"><use href="#arr"/></svg></button></div></div>
  <div class="track" tabindex="0" aria-label="Anúncios de ${c.title}">${c.items.map((it,ii)=>card(it,ci,ii)).join('')}</div>
-</div></section>`).join('');
-
-for(const a of document.querySelectorAll('.js-wa')){a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'}
-
+</div></section>`}).join('');
+ for(const id of ['caminhoes','carros','jetskis','outros']){const a=document.querySelector(`header nav a[href="#${id}"]`);if(a)a.style.display=document.getElementById(id)?'':'none'}
+ bind();
+}
+function bind(){
 for(const sec of document.querySelectorAll('.cat')){
   const tr=sec.querySelector('.track'),pv=sec.querySelector('.prev'),nx=sec.querySelector('.next');
   const step=()=>{const c=tr.querySelector('.card');return c?c.offsetWidth+18:300};
@@ -289,13 +301,26 @@ for(const sec of document.querySelectorAll('.cat')){
   tr.addEventListener('keydown',e=>{if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
 }
 for(const g of document.querySelectorAll('[data-g]')){
+  const n=+g.dataset.n;if(n<2)continue;
   const ph=g.querySelector('.ph'),dots=[...g.querySelectorAll('.dots i')],cnt=g.querySelector('.cnt');
   const idx=()=>Math.round(ph.scrollLeft/ph.clientWidth);
-  const upd=()=>{const i=idx();dots.forEach((d,k)=>d.classList.toggle('on',k===i));cnt.textContent=(i+1)+'/4'};
-  const go=d=>{const i=Math.max(0,Math.min(3,idx()+d));ph.scrollTo({left:i*ph.clientWidth,behavior:'smooth'})};
+  const upd=()=>{const i=idx();dots.forEach((d,k)=>d.classList.toggle('on',k===i));cnt.textContent=(i+1)+'/'+n};
+  const go=d=>{const i=Math.max(0,Math.min(n-1,idx()+d));ph.scrollTo({left:i*ph.clientWidth,behavior:'smooth'})};
   g.querySelector('.p').onclick=()=>go(-1);g.querySelector('.n').onclick=()=>go(1);
   ph.addEventListener('scroll',upd,{passive:true});upd();
 }
+}
+async function loadLive(){
+  const C=window.BM_CONFIG;if(!C||!/^https:/.test(C.url))throw new Error('sem config');
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch(C.url+'/rest/v1/veiculos?select=*&order=vendido.asc,ordem.asc,criado_em.desc',{headers:{apikey:C.key,Authorization:'Bearer '+C.key},signal:ctl.signal});
+  clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);
+  const rows=await r.json();
+  return CATS.map(c=>({...c,items:rows.filter(x=>x.categoria===c.id).map(x=>({...x,fotos:Array.isArray(x.fotos)?x.fotos:[]}))}));
+}
+loadLive().then(render).catch(()=>render(fromStatic()));
+
+for(const a of document.querySelectorAll('.js-wa')){a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'}
 
 const intro=document.getElementById('intro');
 const end=()=>{intro.classList.add('done');document.body.style.overflow=''};
