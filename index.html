@@ -101,21 +101,26 @@ header .btn{min-height:42px;padding:0 16px;font-size:15px;flex:none}
 <style>
 .hero{position:relative;min-height:clamp(440px,40vw,700px);display:flex;align-items:center;overflow:hidden;background:#05070c;border-bottom:1px solid var(--line)}
 .hero .shot{position:absolute;inset:0}
-.hero .shot img{width:100%;height:100%;object-fit:cover;object-position:62% center;display:block}
-.hero .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,12,.94) 0%,rgba(5,7,12,.8) 28%,rgba(5,7,12,.25) 52%,rgba(5,7,12,0) 64%),linear-gradient(0deg,rgba(7,7,7,.9) 0%,rgba(7,7,7,0) 28%)}
+.hero .shot picture img{width:100%;height:100%;object-fit:cover;object-position:62% center;display:block}
+.hero .shot picture{position:absolute;inset:0}
+.hero .shot::after{z-index:0;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,12,.94) 0%,rgba(5,7,12,.8) 28%,rgba(5,7,12,.25) 52%,rgba(5,7,12,0) 64%),linear-gradient(0deg,rgba(7,7,7,.9) 0%,rgba(7,7,7,0) 28%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}
 .hero .copy{max-width:min(560px,46%)}
+.hlogo{display:block;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.85)) drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.hlogo-d{width:min(440px,100%);margin:0 0 26px -6px}
+.hlogo-m{display:none}
 .hero h1{font-size:clamp(36px,4.2vw,60px);font-weight:800;text-transform:uppercase;letter-spacing:.005em}
 .hero p{color:#d6d2c8;font-size:17px;max-width:48ch;margin:18px 0 0}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 0;padding:0;list-style:none;color:var(--ink);font-size:15px}
 .hero .facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:9px;vertical-align:2px}
-@media(max-width:860px){.hero{display:block;min-height:0;background:var(--bg)}.hero .shot{position:relative;aspect-ratio:16/10}.hero .shot img{object-position:84% center}.hero .shot::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(7,7,7,.55) 22%,rgba(7,7,7,0) 50%)}.hero .wrap{margin-top:-64px;padding-top:0}.hero .copy{max-width:none}}
+@media(max-width:860px){.hero{display:block;min-height:0;background:var(--bg)}.hero .shot{position:relative;aspect-ratio:5/4}.hero .shot picture img{object-position:84% 75%}.hlogo-d{display:none}.hlogo-m{display:block;position:absolute;z-index:1;top:7%;left:50%;translate:-50% 0;width:min(80%,440px)}.hero .shot::after{z-index:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(7,7,7,.55) 22%,rgba(7,7,7,0) 50%)}.hero .wrap{margin-top:-64px;padding-top:0}.hero .copy{max-width:none}}
 </style>
 <section class="hero" id="topo">
-  <div class="shot"><picture><source media="(max-width:860px)" srcset="img/capa-sm.jpg"><img src="img/capa.jpg" alt="Caminhão, carro esportivo, sedã e jet ski em frente a uma casa à beira do lago, ao entardecer" fetchpriority="high"></picture></div>
+  <div class="shot"><picture><source media="(max-width:860px)" srcset="img/capa-sm.jpg"><img src="img/capa.jpg" alt="Caminhão, carro esportivo, sedã e jet ski em frente a uma casa à beira do lago, ao entardecer" fetchpriority="high"></picture><img class="hlogo hlogo-m" src="logo-sm.png" alt="" aria-hidden="true"></div>
   <div class="wrap">
     <div class="copy">
+      <img class="hlogo hlogo-d" src="logo-sm.png" alt="Bola Mel · Bueno Transportes">
       <h1>Compra, venda e troca de <span class="gold-t">caminhões, carretas, carros e jet skis</span></h1>
       <p>Todo o estoque anunciado é nosso: não postamos nada de terceiros e não trabalhamos com consignado. Facilitamos o pagamento e pegamos seu veículo na troca. Chama que sai negócio.</p>
       <div class="cta">
