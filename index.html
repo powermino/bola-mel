@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bola Mel · Bueno</title>
 <meta name="claude:search" content="Site de vitrine para loja de compra, venda e troca de veículos, com caminhões, carretas, carros, jet skis e outros itens. Cada anúncio tem carrossel de fotos, descrição, preço em dourado e botão que abre o WhatsApp. Visual preto e dourado com abertura animada do logo, seção de indicação com comissão e botão flutuante de WhatsApp. Parecido com uma landing page de revenda de veículos ou garagem de seminovos.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://pwgkmvrxbxcxtwfzpvno.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confiante, direto, de pátio de revenda — "chama que sai negócio", sem enfeite.
@@ -163,6 +163,7 @@ header .btn{min-height:42px;padding:0 16px;font-size:15px;flex:none}
 .card.sold .price small{text-decoration:none}
 .card .btn{width:100%}
 </style>
+<style>.loading{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--mute);padding:80px 16px;font-size:16px}.loading span{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--g1);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
 <main id="vitrine"></main>
 
 <style>
@@ -303,14 +304,17 @@ for(const g of document.querySelectorAll('[data-g]')){
   ph.addEventListener('scroll',upd,{passive:true});upd();
 }
 }
-async function loadLive(){
+async function fetchRows(ms){
   const C=window.BM_CONFIG;if(!C||!/^https:/.test(C.url))throw new Error('sem config');
-  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),6000);
-  const r=await fetch(C.url+'/rest/v1/veiculos?select=*&order=vendido.asc,ordem.asc,criado_em.desc',{headers:{apikey:C.key,Authorization:'Bearer '+C.key},signal:ctl.signal});
-  clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);
-  const rows=await r.json();
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms);
+  try{const r=await fetch(C.url+'/rest/v1/veiculos?select=*&order=vendido.asc,ordem.asc,criado_em.desc',{headers:{apikey:C.key,Authorization:'Bearer '+C.key},signal:ctl.signal});
+  if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}
+}
+async function loadLive(){
+  let rows;try{rows=await fetchRows(15000)}catch(e){rows=await fetchRows(15000)}
   return CATS.map(c=>({...c,items:rows.filter(x=>x.categoria===c.id).map(x=>({...x,fotos:Array.isArray(x.fotos)?x.fotos:[]}))}));
 }
+document.getElementById('vitrine').innerHTML='<div class="loading wrap"><span></span>Carregando o estoque…</div>';
 loadLive().then(render).catch(()=>render(fromStatic()));
 
 for(const a of document.querySelectorAll('.js-wa')){a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'}
