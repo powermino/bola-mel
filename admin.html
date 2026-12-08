@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex">
 <title>Painel · Bola Mel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070707;--panel:#121110;--panel2:#191815;--line:#2a2620;--ink:#f3efe6;--mute:#a9a297;--g1:#ffe27a;--g2:#f2b71c;--red:#e3121f;--ok:#2fbf71;--gold:linear-gradient(135deg,#ffe98f 0%,#ffcf2e 38%,#e2a00c 62%,#ffe066 100%)}
+:root{color-scheme:dark;--bg:#070707;--panel:#121110;--panel2:#191815;--line:#2a2620;--ink:#f3efe6;--mute:#a9a297;--g1:#ffe500;--g2:#f5c400;--red:#d71920;--ok:#2fbf71;--gold:linear-gradient(135deg,#fff27a 0%,#ffe500 40%,#f2c300 70%,#ffea4d 100%)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;letter-spacing:.01em}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;letter-spacing:.01em}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px}
 button,input,select,textarea{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:600;cursor:pointer;text-decoration:none}
@@ -34,15 +34,16 @@ textarea{min-height:96px;resize:vertical}
 <style>
 .top{position:sticky;top:0;z-index:10;background:rgba(7,7,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.top b{font:800 24px "Saira Condensed","Arial Narrow",sans-serif;white-space:nowrap}
+.top b{font:800 24px "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}
 .top a,.top button{white-space:nowrap}
 @media(max-width:420px){.top b{font-size:20px}.top .wrap{gap:8px}}
+.top .lg{height:38px;width:auto;display:block}
 .top b span{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top .sp{flex:1}
 .top a,.top button{font-size:14px;min-height:40px;padding:0 12px}
 </style>
 <div class="top"><div class="wrap">
-  <b><span>Bola Mel</span> · Painel</b><div class="sp"></div>
+  <img src="logo-sm.png" alt="Bola Mel" class="lg"><b>Painel</b><div class="sp"></div>
   <a class="btn" href="./" target="_blank" rel="noopener">Ver site</a>
   <button class="btn hide" id="sair">Sair</button>
 </div></div>
@@ -79,7 +80,7 @@ textarea{min-height:96px;resize:vertical}
 .item img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:#222}
 .item h3{font-size:22px}
 .item .meta{color:var(--mute);font-size:14px;margin-top:2px}
-.item .pr{font:800 22px "Saira Condensed","Arial Narrow",sans-serif;color:var(--g1);margin-top:4px}
+.item .pr{font:800 22px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--g1);margin-top:4px}
 .item.sold img{filter:grayscale(1) brightness(.6)}
 .tag{display:inline-block;font:700 11px Inter;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--red);color:#fff;vertical-align:4px;margin-left:6px}
 .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
@@ -107,7 +108,7 @@ textarea{min-height:96px;resize:vertical}
 @media(min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:22px}}
 .sheet h2{font-size:30px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#0d0c0b;border:1px dashed var(--line)}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph .x{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;cursor:pointer;font-size:16px}
@@ -129,10 +130,10 @@ textarea{min-height:96px;resize:vertical}
       <label for="fSub">Ano e destaque <small>(aparece em dourado)</small></label><input type="text" id="fSub" placeholder="Ex.: 2018 · com kit hidráulico" maxlength="60">
       <label for="fDesc">Descrição</label><textarea id="fDesc" placeholder="Ex.: Revisado, pneus novos, documentação ok." maxlength="300"></textarea>
       <div class="row2">
-        <div><label for="fPreco">Preço (R$)</label><input type="number" id="fPreco" inputmode="numeric" min="0" step="100" placeholder="150000" required></div>
+        <div><label for="fPreco">Preço (R$) <small>· 0 = "Consulte"</small></label><input type="number" id="fPreco" inputmode="numeric" min="0" step="100" placeholder="150000" required></div>
         <div><label for="fObs">Observação <small>(opcional)</small></label><input type="text" id="fObs" placeholder="Aceita proposta" maxlength="40"></div>
       </div>
-      <label>Fotos <small>(até 4 · a primeira é a capa)</small></label>
+      <label>Fotos <small>(até 5 · a primeira é a capa)</small></label>
       <div class="photos" id="fPhotos"></div>
       <div id="fMsg"></div>
       <div class="foot"><button type="button" class="btn" id="fCancel">Cancelar</button><button class="btn btn-gold" id="fSave">Salvar</button></div>
@@ -157,7 +158,7 @@ const sb=supabase.createClient(C.url,C.key);
 const CATS={caminhoes:'Caminhões',carros:'Carros',jetskis:'Jet skis',outros:'Outros'};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR');
+const brl=v=>Number(v)>0?'R$ '+Number(v).toLocaleString('pt-BR'):'Consulte';
 const msg=(el,type,t)=>{$(el).innerHTML=t?`<div class="msg ${type}">${esc(t)}</div>`:''};
 const imgUrl=p=>/^(https?:|data:|blob:)/.test(p)?p:'./'+p;
 let items=[],tab='todos',signup=false,editing=null,photos=[];
@@ -243,8 +244,8 @@ function openForm(i){
 $('novo').onclick=()=>openForm();
 $('fCancel').onclick=()=>$('vForm').classList.add('hide');
 function drawPhotos(){
-  $('fPhotos').innerHTML=photos.map((p,k)=>`<div class="ph"><img src="${esc(p.preview||imgUrl(p.url))}" alt="Foto ${k+1}">${k===0?'<span class="cap">CAPA</span>':`<button type="button" class="l" data-cap="${k}" aria-label="Usar como capa">★</button>`}<button type="button" class="x" data-rm="${k}" aria-label="Remover foto">✕</button></div>`).join('')+(photos.length<4?`<label class="ph add" aria-label="Adicionar fotos">+<input type="file" accept="image/*" multiple id="fFile"></label>`:'');
-  const f=$('fFile');if(f)f.onchange=()=>{for(const file of [...f.files].slice(0,4-photos.length))photos.push({file,preview:URL.createObjectURL(file)});drawPhotos()};
+  $('fPhotos').innerHTML=photos.map((p,k)=>`<div class="ph"><img src="${esc(p.preview||imgUrl(p.url))}" alt="Foto ${k+1}">${k===0?'<span class="cap">CAPA</span>':`<button type="button" class="l" data-cap="${k}" aria-label="Usar como capa">★</button>`}<button type="button" class="x" data-rm="${k}" aria-label="Remover foto">✕</button></div>`).join('')+(photos.length<5?`<label class="ph add" aria-label="Adicionar fotos">+<input type="file" accept="image/*" multiple id="fFile"></label>`:'');
+  const f=$('fFile');if(f)f.onchange=()=>{for(const file of [...f.files].slice(0,5-photos.length))photos.push({file,preview:URL.createObjectURL(file)});drawPhotos()};
 }
 $('fPhotos').onclick=e=>{const r=e.target.closest('[data-rm]'),c=e.target.closest('[data-cap]');if(r){photos.splice(+r.dataset.rm,1);drawPhotos()}if(c){const k=+c.dataset.cap;photos.unshift(...photos.splice(k,1));drawPhotos()}};
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const M=1400,s=Math.min(1,M/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
